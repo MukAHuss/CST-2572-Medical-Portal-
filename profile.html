@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MRIN</title>
+    
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="scripts/IndexedDB.js" defer></script>
+    <script src="scripts/general.js" defer></script>
+    <script src="scripts/Script.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/profile.js" defer></script>
+
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <h1>MRIN healthcare</h1>
+                </div>
+                <ul class="nav-links" id="nav-links"></ul>
+                <div class="nav-auth" id="nav-auth"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="dashboard-main" style="max-width: 900px;">
+            <h1 id="welcome-message">Profile Settings</h1>
+            <p>View your account information. Please contact an administrator to make changes.</p>
+
+            <div class="detail-and-sidebar" style="margin-top: 1.5rem; grid-template-columns: 1fr 2.5fr;">
+                
+                <!-- Left Column: Profile Card -->
+                <div class="right-column">
+                    <div class="card" style="padding: 2rem; text-align: center;">
+                        <div id="profile-avatar" class="avatar" style="width: 100px; height: 100px; font-size: 3rem; margin: 0 auto 1rem; border-radius: 50%;">
+                            U
+                        </div>
+                        <h2 id="profile-card-name" style="font-size: 1.3rem;">User Name</h2>
+                        <p id="profile-card-email" style="font-size: 0.9rem; margin-bottom: 1rem;">user@email.com</p>
+                        <span id="profile-card-role" class="status confirmed" style="text-transform: capitalize;">User</span>
+                    </div>
+                    
+                    <!-- Patient-specific buttons -->
+                    <button class="book-new-button" id="view-medical-file-btn" style="margin-top: 1rem; display: none;">
+                        View Medical File
+                    </button>
+                    <a href="past-appointments.html" class="book-new-button" id="view-past-visits-btn" style="margin-top: 0.5rem; text-align: center; background-color: var(--color-secondary); display: none;">
+                        View Past Visits
+                    </a>
+                </div>
+
+                <!-- Right Column: Info Forms -->
+                <div class="left-column">
+                    <div class="card" style="padding: 1.5rem;">
+                        <h2 style="color: var(--color-primary); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+                            Personal Information
+                        </h2>
+                        <!-- Form is read-only -->
+                        <form id="profile-form">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                                <div class="modal-input-group" style="margin: 0;">
+                                    <label for="profile-name">Full Name</label>
+                                    <input type="text" id="profile-name" readonly>
+                                </div>
+                                <div class="modal-input-group" style="margin: 0;">
+                                    <label for="profile-email">Email Address</label>
+                                    <input type="email" id="profile-email" readonly>
+                                </div>
+                                <div class="modal-input-group" style="margin: 0;">
+                                    <label for="profile-phone">Phone Number</label>
+                                    <input type="tel" id="profile-phone" readonly>
+                                </div>
+                                <div class="modal-input-group" style="margin: 0;">
+                                    <label for="profile-address">Location / Address</label>
+                                    <input type="text" id="profile-address" readonly>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ✅ PATIENT: Medical File Container -->
+                    <div id="medical-file-container" style="display: none;">
+                        <div class="card" style="padding: 1.5rem; margin-top: 1.5rem;">
+                             <h2 style="color: var(--color-primary); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+                                Medical Information
+                            </h2>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                                <div>
+                                    <h4 style="font-size: 0.8rem; color: #6C757D; margin-bottom: 0.25rem;">Age</h4>
+                                    <p id="med-age" style="font-weight: 500;">--</p>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 0.8rem; color: #6C757D; margin-bottom: 0.25rem;">Blood Type</h4>
+                                    <p id="med-blood" style="font-weight: 500;">--</p>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 0.8rem; color: #6C757D; margin-bottom: 0.25rem;">Known Allergies</h4>
+                                    <p id="med-allergies" style="font-weight: 500;">--</p>
+                                </div>
+                                 <div>
+                                    <h4 style="font-size: 0.8rem; color: #6C757D; margin-bottom: 0.25rem;">Emergency Contact</h4>
+                                    <p id="med-contact" style="font-weight: 500;">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ✅ NEW: DOCTOR: Past Patients Container -->
+                    <div id="past-patients-container" style="display: none;">
+                        <div class="card" style="padding: 1.5rem; margin-top: 1.5rem;">
+                            <h2 style="color: var(--color-primary); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+                                Past Patients
+                            </h2>
+                            <p class="section-subtitle" style="margin-bottom: 1rem;">Patients you have treated previously</p>
+                            <div id="past-patients-list" class="scrollable-list" style="max-height: 300px; overflow-y: auto;">
+                                <p style="padding: 1rem; text-align: center; color: var(--color-secondary);">Loading patients...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+             <div class="copyright">
+                <p>&copy; <span id="year-footer"></span> MRIN Dubai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('year-footer').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

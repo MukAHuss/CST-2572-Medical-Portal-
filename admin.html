@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MRIN Clinic - Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/Admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="scripts/IndexedDB.js" defer></script>
+  <script src="scripts/general.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+  <script src="scripts/Admin.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-hospital-alt"></i>
+          <h1>MRIN healthcare</h1>
+        </div>
+        <ul class="nav-links" id="nav-links"></ul>
+        <div class="nav-auth" id="nav-auth"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-subheader">
+    <div class="container">
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-store="patients" onclick="switchSection('patients')">
+          <i class="fas fa-user-injured"></i> Patients
+        </button>
+        <button class="tab-btn" data-store="doctors" onclick="switchSection('doctors')">
+          <i class="fas fa-user-md"></i> Doctors
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="admin-container">
+    <input type="hidden" id="active-store" value="patients">
+    
+    <section id="patients-panel" class="panel active" aria-labelledby="patients-title">
+      <h2 id="patients-title">Add New Patient</h2>
+
+      <form id="add-patient-form" class="form" autocomplete="off" novalidate>
+        <div class="form-row">
+          <label for="p-name">Name (First, Last)</label>
+          <input id="p-name" name="name" type="text" placeholder="John Doe" required />
+        </div>
+        <div class="form-row">
+          <label for="p-email">Email (Login ID)</label>
+          <input id="p-email" name="email" type="email" placeholder="john.doe@mrin.com" required />
+        </div>
+        <div class="form-row">
+          <label for="p-address">Address</label>
+          <input id="p-address" name="address" type="text" placeholder="123 Street" required />
+        </div>
+        <div class="form-row">
+          <label for="p-telephone">Telephone</label>
+          <input id="p-telephone" name="telephone" type="tel" placeholder="0123456789" required />
+        </div>
+        <div class="form-row">
+          <label for="p-dob">DOB</label>
+          <input id="p-dob" name="dob" type="date" required />
+        </div>
+        <div class="form-row">
+          <label for="p-nhs">NHS Number</label>
+          <input id="p-nhs" name="nhs" type="text" placeholder="10 digits" required />
+        </div>
+        
+        <div class="form-row password-row">
+          <label for="p-password">Generated Password</label>
+          <div class="input-with-button">
+            <input id="p-password" name="password" type="text" placeholder="Click 'Generate'" readonly required />
+            <button type="button" id="p-gen-pass-btn" class="btn btn-secondary">Generate</button>
+          </div>
+        </div>
+        <div class="form-row full">
+          <button type="submit" class="btn btn-primary">Add Patient</button>
+        </div>
+      </form>
+
+      <h2 style="margin-top: 20px;">Patient List</h2>
+      <div id="patients-list" class="patients-list" aria-live="polite"></div>
+    </section>
+
+    <section id="doctors-panel" class="panel hidden" aria-labelledby="doctors-title" style="display: none;">
+        <h2 id="doctors-title">Add New Doctor</h2>
+        
+        <form id="add-doctor-form" class="form" autocomplete="off" novalidate>
+            <div class="form-row">
+                <label for="d-name">Name (First, Last)</label>
+                <input id="d-name" name="name" type="text" placeholder="Dr. Jane Smith" required />
+            </div>
+            <div class="form-row">
+                <label for="d-email">Email (Login ID)</label>
+                <input id="d-email" name="email" type="email" placeholder="jane.smith@mrin.com" required />
+            </div>
+            <div class="form-row">
+                <label for="d-specialty">Specialty</label>
+                <input id="d-specialty" name="specialty" type="text" placeholder="Cardiology" required />
+            </div>
+            <div class="form-row">
+                <label for="d-address">Address</label>
+                <input id="d-address" name="address" type="text" placeholder="Hospital Wing B" required />
+            </div>
+            <div class="form-row">
+                <label for="d-telephone">Telephone</label>
+                <input id="d-telephone" name="telephone" type="tel" placeholder="0123456789" required />
+            </div>
+             <div class="form-row">
+                <label for="d-title">Title</label>
+                <input id="d-title" name="title" type="text" placeholder="Consultant" required />
+            </div>
+            
+            <div class="form-row password-row">
+              <label for="d-password">Generated Password</label>
+              <div class="input-with-button">
+                <input id="d-password" name="password" type="text" placeholder="Click 'Generate'" readonly required />
+                <button type="button" id="d-gen-pass-btn" class="btn btn-secondary">Generate</button>
+              </div>
+            </div>
+            <div class="form-row full">
+                <button type="submit" class="btn btn-primary">Add Doctor</button>
+            </div>
+        </form>
+
+        <h2 style="margin-top: 20px;">Doctor List</h2>
+        <div id="doctors-list" class="patients-list" aria-live="polite"></div>
+    </section>
+
+  </main>
+  
+  <div id="editModal">
+    <div>
+        <h3>Edit Record</h3>
+        <p>Update the information below. All fields are editable including password.</p>
+        <form id="edit-form" onsubmit="event.preventDefault(); submitEdit();">
+            <input type="hidden" id="edit-id">
+            <input type="hidden" id="edit-store">
+            <div id="edit-fields-container">
+                <!-- Fields will be dynamically inserted here -->
+            </div>
+            <div class="form-row full">
+                <button type="button" class="btn" style="background: #6c757d; color: white;" onclick="document.getElementById('editModal').style.display = 'none';">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+  </div>
+
+  <footer class="footer" aria-label="Footer">
+    <div class="container">
+      <p>&copy; 2024 MRIN Healthcare. All rights reserved.</p>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

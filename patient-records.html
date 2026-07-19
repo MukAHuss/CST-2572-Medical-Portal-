@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Records | MRIN</title>
+    
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="scripts/IndexedDB.js" defer></script>
+    <script src="scripts/general.js" defer></script>
+    <script src="scripts/Script.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/patient-records.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <h1>MRIN healthcare</h1>
+                </div>
+                <ul class="nav-links" id="nav-links"></ul>
+                <div class="nav-auth" id="nav-auth"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Patient Records</h2>
+                <p>Search and manage patient profiles, view medical history, and prescribe medications.</p>
+            </div>
+        </section>
+
+        <div class="container main-content">
+            <div>
+                <div class="search-section">
+                    <h3>Search Patients</h3>
+                    <div class="search-filters">
+                        <div class="filter-group">
+                            <label for="patient-search">Search by Name or Email</label>
+                            <input type="text" id="patient-search" class="filter-select" placeholder="Type patient name or email...">
+                        </div>
+                    </div>
+                    <button class="apply-btn" onclick="applyFilters()">Search</button>
+                </div>
+
+                <div class="results-section">
+                    <div class="results-header">
+                        <h3>Patient Results</h3>
+                        <span class="results-count" id="results-count">Loading...</span>
+                    </div>
+                    <div id="patient-results-container">
+                        <p style="padding: 2rem; text-align: center; color: #6C757D;">Loading patient records...</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="quick-actions-sidebar">
+                <div class="quick-action-classes">
+                    <div class="section-header">
+                        <h3><i class="fas fa-info-circle"></i> Quick Info</h3>
+                    </div>
+                    <p class="section-subtitle">Access patient records to view medical history and prescribe medications.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Patient Detail Modal -->
+    <div id="patientDetailModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="modal-close" onclick="closeModal('patientDetailModal')">&times;</span>
+            <h2 style="color: var(--color-primary); margin-bottom: 1.5rem;">Patient Profile</h2>
+
+            <div class="patient-info-header card">
+                <h4><span id="modal-patient-name"></span></h4>
+                <p>Email: <span id="modal-patient-email"></span></p>
+                <p>Phone: <span id="modal-patient-phone"></span></p>
+                <p>DOB: <span id="modal-patient-dob"></span></p>
+                <p>NHS: <span id="modal-patient-nhs"></span></p>
+            </div>
+
+            <div class="patient-file-container">
+                <h3 class="patient-file-title">Medical History</h3>
+                <div id="modal-medical-history"></div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <h3 style="color: var(--color-primary); margin-bottom: 1rem;">Prescribe Medication</h3>
+                <div class="modal-input-group">
+                    <label for="prescribe-medicine">Select Medicine</label>
+                    <select id="prescribe-medicine" class="filter-select"></select>
+                </div>
+                <div class="modal-input-group">
+                    <label for="prescribe-notes">Doctor's Notes</label>
+                    <textarea id="prescribe-notes" rows="3" placeholder="Dosage instructions, duration, etc."></textarea>
+                </div>
+                <button id="submit-prescription-btn" class="book-new-button" style="background-color: var(--color-confirmed);">
+                    <i class="fas fa-prescription"></i> Prescribe Medicine
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">Specialist Clinics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Appointments</a></li>
+                        <li><a href="#">General Inquiries</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MRIN Dubai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

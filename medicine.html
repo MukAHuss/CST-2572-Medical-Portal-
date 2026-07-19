@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Medicines | MRIN</title>
+    
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="scripts/IndexedDB.js" defer></script>
+    <script src="scripts/general.js" defer></script>
+    <script src="scripts/Script.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/med-script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <h1>MRIN healthcare</h1>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    </ul>
+                <div class="nav-auth" id="nav-auth">
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-title">
+            <h1>Available Medicines</h1>
+            <p>Browse our comprehensive list of pharmaceutical products</p>
+        </div>
+        
+        <div class="search-container" style="max-width: 100%; margin-bottom: 1.5rem;">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search medicines by name...">
+            <div class="search-icon">🔍</div>
+        </div>
+
+        <div class="main-content">
+            <div class="medicines-section">
+                <div class="medicines-grid" id="medicinesGrid">
+                    <p>Loading medicines...</p>
+                </div>
+            </div>
+
+            <div class="quick-actions-sidebar">
+                <div class="quick-action-classes">
+                    <div class="section-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <p class="section-subtitle">Common tasks</p>
+                    <a href="findDoc.html" class="action-item">
+                        <span>🔍</span> Find a Doctor
+                    </a>
+                    <a href="patient-dashboard.html" class="action-item">
+                        <span>📝</span> View Appointments
+                    </a>
+                    <a href="meds.html" class="action-item active">
+                        <span>💊</span> Browse Medicine
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">Specialist Clinics</a></li>
+                        <li><a href="#">Surgical Services</a></li>
+                        <li><a href="#">Health Check-ups</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Patient Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="findDoc.html">Find a Doctor</a></li>
+                        <li><a href="#">Patient Portal</a></li>
+                        <li><a href="#">Insurance Information</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Locations</a></li>
+                        <li><a href="#">Appointments</a></li>
+                        <li><a href="#">General Inquiries</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MRIN Dubai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

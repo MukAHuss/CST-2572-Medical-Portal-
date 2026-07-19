@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | MRIN</title>
+    
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="scripts/IndexedDB.js" defer></script>
+    <script src="scripts/general.js" defer></script>
+    <script src="scripts/Script.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/patient-dashboard.js" defer></script>
+
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hospital-alt"></i>
+                    <h1>MRIN healthcare</h1>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    </ul>
+                <div class="nav-auth" id="nav-auth">
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-main">
+        <h1 id="welcome-message">Welcome back!</h1>
+        <p>Manage your appointments and health records</p>
+        <div class="summary-row">
+            <div class="card upcoming-appointments-class">
+                <h2>Upcoming Appointments</h2>
+                <div class="value-container">
+                    <p class="value" id="count-upcoming">0</p>
+                    <p class="label">scheduled</p>
+                </div>
+            </div>
+            <div class="card last-visit-class">
+                <h2>Last Visit</h2>
+                <div class="value-container">
+                    <p class="value">15</p>
+                    <p class="label">days ago</p>
+                </div>
+            </div>
+            <div class="card active-prescription-class">
+                <h2>Pending Prescriptions</h2>
+                <div class="value-container">
+                    <p class="value" id="count-prescriptions">0</p>
+                    <p class="label">requests</p>
+                </div>
+            </div>
+        </div>
+        <div class="detail-and-sidebar">
+            
+            <!-- *** NEW: Left column wrapper *** -->
+            <div class="left-column"> 
+                <!-- Upcoming Appointments Card -->
+                <div class="upcoming-appointment-full-class">
+                    <h2>Upcoming Appointments</h2>
+                    <p class="section-subtitle">Your scheduled doctor visits</p>
+                    <!-- *** NEW: Added scrollable-list class *** -->
+                    <div id="appointment-list" class="scrollable-list">
+                        <p style="padding: 1rem; text-align: center; color: var(--color-secondary);">No appointments scheduled.</p>
+                    </div>
+                    <button class="book-new-button" onclick="openModal('bookingModal')">Book New Appointment</button>
+                </div>
+
+                <!-- *** NEW: Pending Prescriptions Card *** -->
+                <div class="pending-prescriptions-class card" style="border-left-color: var(--color-pending);">
+                    <h2>Pending Prescriptions</h2>
+                    <p class="section-subtitle">Your outstanding medication requests</p>
+                    <!-- *** NEW: Added scrollable-list class *** -->
+                    <div id="prescription-list" class="scrollable-list">
+                        <p style="padding: 1rem; text-align: center; color: var(--color-secondary);">No pending prescription requests.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (Sidebar) -->
+            <div class="right-column">
+                <div class="right-side-calendar card" onclick="openModal('calendarDetailModal')">
+                    <h2>Calendar</h2>
+                    <div class="calendar-placeholder">Click for Detailed Calendar View</div>
+                </div>
+                <div class="quick-action-classes">
+                    <h2>Quick Actions</h2>
+                    <p class="section-subtitle">Common tasks</p>
+                    <a href="findDoc.html" class="action-item"><span>🔍</span> Find a Doctor</a>
+                    
+                    <!-- *** UPDATED: Link to new page *** -->
+                    <a href="past-appointments.html" class="action-item"><span>📝</span> View Past Appointments</a>
+                    
+                    <a href="meds.html" class="action-item"><span>💊</span> Browse Medicine</a>
+                    <a href="#" class="action-item" onclick="openModal('prescriptionModal')"><span>RX</span> Request Prescription</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals (All unchanged) -->
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('bookingModal')">&times;</span>
+            <h2 style="color: var(--color-primary); margin-bottom: 1rem;">Book New Appointment</h2>
+            <div class="modal-input-group">
+                <label for="appt-date">Select Date</label>
+                <input type="date" id="appt-date">
+            </div>
+            <div class="modal-input-group">
+                <label for="appt-time">Select Time</label>
+                <input type="time" id="appt-time" value="09:00" step="1800">
+            </div>
+            <div class="modal-input-group">
+                <label for="appt-doctor">Select Doctor</label>
+                <select id="appt-doctor">
+                    <option value="">-- Loading Doctors --</option>
+                </select>
+            </div>
+            <div class="modal-input-group">
+                <label for="appt-reason">Reason for Visit</label>
+                <input type="text" id="appt-reason" placeholder="e.g. Checkup, consultation">
+            </div>
+            <button class="book-new-button" id="book-appt-btn">Confirm Booking</button>
+        </div>
+    </div>
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('profileModal')">&times;</span>
+            <h2 style="color: var(--color-primary); margin-bottom: 1rem;">Account Settings</h2>
+            <p id="profile-modal-name" style="margin-bottom: 1rem;">Welcome. This is where you would manage your profile details.</p>
+            </div>
+    </div>
+    <div id="calendarDetailModal" class="modal-overlay">
+        <div class="modal-content calendar-modal-content">
+            <span class="modal-close" onclick="closeModal('calendarDetailModal')">&times;</span>
+            <h2 style="color: var(--color-primary); margin-bottom: 0.5rem;">Appointment Calendar</h2>
+            <p class="section-subtitle">View your full schedule at a glance.</p>
+            <div class="calendar-container">
+                <div class="calendar-header" id="calendar-header"></div>
+                <div class="day-names">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+            </div>
+        </div>
+    </div>
+    <div id="prescriptionModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('prescriptionModal')">&times;</span>
+            <h2 style="color: var(--color-primary); margin-bottom: 1rem;">Request Prescription</h2>
+            <div class="modal-input-group">
+                <label for="pres-medicine">Select Medicine</label>
+                <select id="pres-medicine">
+                    <option value="">-- Loading Medicines --</option>
+                </select>
+            </div>
+            <div class="modal-input-group">
+                <label for="pres-notes">Notes for Doctor (Optional)</label>
+                <input type="text" id="pres-notes" placeholder="e.g. Requesting refill">
+            </div>
+            <button class="book-new-button" id="book-pres-btn">Submit Request</button>
+        </div>
+    </div>
+
+    <!-- Standardized Footer (Unchanged) -->
+    <footer>
+        <div class="container">
+             <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">Specialist Clinics</a></li>
+                        <li><a href="#">Surgical Services</a></li>
+                        <li><a href="#">Health Check-ups</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Patient Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="findDoc.html">Find a Doctor</a></li>
+                        <li><a href="#">Patient Portal</a></li>
+                        <li><a href="#">Insurance Information</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Locations</a></li>
+                        <li><a href="#">Appointments</a></li>
+                        <li><a href="#">General Inquiries</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MRIN Dubai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,364 @@
+/* Admin-specific styles - works with main.css */
+
+/* Admin Subheader with Tabs */
+.admin-subheader {
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.5rem 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: transparent;
+  color: var(--color-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tab-btn:hover {
+  background-color: #f8f9fa;
+  color: var(--color-primary);
+}
+
+.tab-btn.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  background-color: #f0f9ff;
+}
+
+.tab-btn i {
+  font-size: 1rem;
+}
+
+/* Admin Container */
+.admin-container {
+  padding: 2rem 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Panel */
+.panel {
+  background: var(--color-card-bg);
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.panel h2 {
+  color: var(--color-secondary);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+/* Form Styles */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row.full {
+  grid-column: 1 / -1;
+}
+
+.form-row.password-row {
+  grid-column: 1 / -1;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.form-row input,
+.form-row select {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.input-with-button {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-with-button input {
+  flex: 1;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.btn-primary:hover {
+  background: #138a9e;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: var(--color-background);
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+/* Patient/Doctor List */
+.patients-list {
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.patient-item {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.2fr 1fr 1.2fr auto;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.patient-item div {
+  padding: 0.25rem;
+}
+
+.patient-item.header {
+  font-weight: 600;
+  color: var(--color-secondary);
+  background: #f8f9fa;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.patient-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.patient-actions button {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.patient-actions button:first-child {
+  background: var(--color-blue-button);
+  color: var(--color-background);
+}
+
+.patient-actions button:first-child:hover {
+  background: #0069d9;
+}
+
+.patient-actions button:last-child {
+  background: var(--color-alert);
+  color: var(--color-background);
+}
+
+.patient-actions button:last-child:hover {
+  background: #c82333;
+}
+
+/* Edit Modal */
+#editModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+}
+
+#editModal > div {
+  background: var(--color-background);
+  padding: 1.5rem;
+  border-radius: var(--radius-sm);
+  max-width: 700px;
+  width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+}
+
+#editModal h3 {
+  margin-bottom: 0.5rem;
+  color: var(--color-secondary);
+  font-size: 1.25rem;
+}
+
+#editModal p {
+  color: var(--color-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+#edit-fields-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+#edit-fields-container .form-row {
+  margin-bottom: 0;
+}
+
+#edit-fields-container .form-row.full {
+  grid-column: 1 / -1;
+}
+
+#editModal .form-row.full {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  grid-column: 1 / -1;
+}
+
+#editModal .form-row.full button {
+  min-width: 100px;
+}
+
+/* Footer */
+.footer {
+  background: #f8f9fa;
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--color-secondary);
+  margin-top: auto;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-item {
+    grid-template-columns: 1fr 1fr;
+    font-size: 0.85rem;
+  }
+
+  .patient-item div:nth-child(3),
+  .patient-item div:nth-child(4),
+  .patient-item div:nth-child(5) {
+    display: none;
+  }
+
+  .admin-tabs {
+    justify-content: center;
+  }
+
+  .tab-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-container {
+    padding: 1rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .patient-item {
+    grid-template-columns: 1fr auto;
+  }
+
+  .patient-item div:nth-child(2) {
+    display: none;
+  }
+
+  /* Edit modal responsive */
+  #editModal {
+    padding: 1rem 0.5rem;
+  }
+
+  #editModal > div {
+    max-width: 100%;
+    width: 95%;
+    padding: 1rem;
+  }
+
+  #edit-fields-container {
+    grid-template-columns: 1fr;
+  }
+
+  #editModal .form-row.full {
+    flex-direction: column;
+  }
+
+  #editModal .form-row.full button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,95 @@
+/* Contains only page-specific styles for index.html */
+/* Does not incorporate main.css as it is unique*/
+
+.hero-home {
+    /* Set icon.jpg as background image */
+    background-image: url('../images/img.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Full viewport height minus header and footer */
+    min-height: calc(100vh - 80px - 225px); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-content {
+    max-width: 700px;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white card */
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+}
+
+.hero-content h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--color-secondary);
+    margin-bottom: 2rem;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Button overrides for this page */
+.btn.primary {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+.btn.primary:hover {
+    background-color: #117a8b; 
+}
+.btn.secondary {
+    background-color: var(--color-blue-button);
+    color: white;
+    border-color: var(--color-blue-button);
+}
+.btn.secondary:hover {
+    background-color: #0069D9;
+}
+.btn.ghost {
+    background-color: transparent;
+    color: var(--color-secondary);
+    border-color: var(--color-border);
+}
+.btn.ghost:hover {
+    background-color: #F8F9FA;
+    border-color: var(--color-secondary);
+}
+
+/* Responsive Design for Hero */
+@media (max-width: 768px) {
+    .hero-home {
+        min-height: calc(100vh - 12rem);
+    }
+    .hero-content {
+        padding: 1.5rem;
+    }
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .btn {
+        width: 100%;
+    }
+}
